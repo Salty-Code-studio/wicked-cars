@@ -66,6 +66,50 @@ def footer_html(R):
 </footer>'''
 
 
+OG_IMG = {'home': 'hero-wall.jpg', 'driftdagen': 'three-cars.jpg', 'leren': 'tandem.jpg', 'verhuur': 'rental-compact.jpg',
+          'onderhoud': 'yard.jpg', 'webshop': 'pan-black.jpg', 'fotos': 'panorama.jpg', 'contact': 'wall-pair.jpg'}
+
+BUSINESS = {
+    '@type': 'AutoRepair', '@id': SITE + '#bedrijf', 'name': 'Wickedcars', 'url': SITE,
+    'image': SITE + 'assets/img/hero-wall.jpg', 'logo': SITE + 'assets/img/logo-word.png',
+    'description': 'BMW-specialist in Hilversum voor onderhoud, motorswaps en reparatie. Drifttraining op Midland Circuit Lelystad en gebruikte BMW-onderdelen.',
+    'telephone': '+31352031033', 'email': 'info@wickedcars.nl', 'vatID': 'NL002262189B90',
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Franciscusweg 349-A', 'postalCode': '1216 SL',
+                'addressLocality': 'Hilversum', 'addressCountry': 'NL'},
+    'geo': {'@type': 'GeoCoordinates', 'latitude': 52.2123, 'longitude': 5.1462},
+    'areaServed': 'Nederland', 'brand': {'@type': 'Brand', 'name': 'BMW'},
+    'sameAs': [FB, IG],
+}
+
+EXTRA_LD = {
+    'leren': {'@type': 'Service', 'name': 'Drifttraining', 'serviceType': 'Drifttraining',
+              'provider': {'@id': SITE + '#bedrijf'}, 'areaServed': 'Midland Circuit, Lelystad',
+              'offers': {'@type': 'Offer', 'price': '240', 'priceCurrency': 'EUR',
+                         'description': 'Per persoon, van 11:30 tot 16:30, in een BMW 325i E46 of je eigen auto. Vanaf 18 jaar met rijbewijs B.'}},
+    'verhuur': {'@type': 'OfferCatalog', 'name': 'Verhuur', 'itemListElement': [
+        {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n}, 'seller': {'@id': SITE + '#bedrijf'},
+         'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': pr, 'priceCurrency': 'EUR'}}
+        for n, pr in (('Driftauto', 500), ('Tracktools', 500), ('Oprijwagen', 100), ('Trailer', 40))]},
+}
+
+
+def ld_json(key, title):
+    import json
+    url = SITE + FOLDER[key]
+    graph = [BUSINESS, {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'inLanguage': 'nl-NL',
+                        'about': {'@id': SITE + '#bedrijf'}}]
+    if key != 'home':
+        crumbs = [('Home', SITE)]
+        if key == 'leren':
+            crumbs.append(('Driftdagen', SITE + FOLDER['driftdagen']))
+        crumbs.append((LABEL[key].replace('&amp;', '&'), url))
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]})
+    if key in EXTRA_LD:
+        graph.append(EXTRA_LD[key])
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>'
+
+
 def page(key, title, desc, body, scripts=(), og=None):
     R = '' if key == 'home' else '../'
     scripts_html = '\n'.join(f'<script src="{R}assets/{s}"></script>' for s in scripts)
@@ -78,11 +122,17 @@ def page(key, title, desc, body, scripts=(), og=None):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0E0E0F">
+<meta property="og:site_name" content="Wickedcars">
+<meta property="og:locale" content="nl_NL">
 <meta property="og:title" content="{og or title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}assets/img/hero-wall.jpg">
+<meta property="og:image" content="{SITE}assets/img/{OG_IMG[key]}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+{ld_json(key, title)}
 <link rel="icon" href="{R}assets/img/favicon.jpg">
 {('<link rel="preload" as="image" href="' + R + 'assets/video/poster.jpg">') if key == 'home' else ''}
 <link href="{R}fonts/archivo-big-shoulders-display-1551d5.css" rel="stylesheet">
@@ -270,7 +320,7 @@ home = f'''
   </div>
 </section>
 '''.replace('beletttering', 'belettering')
-page('home', 'Wickedcars | BMW-specialist en drifttraining in Hilversum',
+page('home', 'BMW-specialist en drifttraining in Hilversum | Wickedcars',
      'BMW-onderhoud, motorswaps en reparatie in Hilversum. Leer driften op Midland Circuit Lelystad. Gebruikte BMW-onderdelen voor E30, E36, E39 en E46.',
      home, ['data/products.js', 'parts.js'], og='Wickedcars | We fixen je wicked car')
 
@@ -340,7 +390,7 @@ ond = f'''
   </div>
 </section>
 '''
-page('onderhoud', 'Onderhoud en reparatie | Wickedcars Hilversum',
+page('onderhoud', 'BMW onderhoud en reparatie in Hilversum | Wickedcars',
      'Onderhoud, motorswaps, ombouwen, uitlezen en programmeren bij Wickedcars in Hilversum. BMW is ons vak, elk merk is welkom. Maak een afspraak met je kenteken.',
      ond, ['book.js'])
 
@@ -371,7 +421,7 @@ drift = f'''
   </div>
 </section>
 '''
-page('driftdagen', 'Driftdagen | Wickedcars',
+page('driftdagen', 'Driftdagen en drift events | Wickedcars',
      'Agenda met driftdagen en events, en de drifttraining van Wickedcars op Midland Circuit Lelystad voor 240 euro per persoon.',
      drift, ['dates.js'])
 
@@ -394,10 +444,10 @@ leren = f'''
         <div class="step"><img src="{{R}}assets/img/harness.jpg" alt="Kuipstoel met oranje zespuntsgordels" loading="lazy"><h3>BMW 325i E46.</h3><p>Speciaal gebouwd om te driften: kuipstoelen, zespuntsgordels, lockkit en een hydraulische handrem. Je eigen auto mag ook.</p></div>
       </div>
       <div class="stage-media" aria-hidden="true">
-        <div class="frame wm on"><img src="{{R}}assets/img/three-cars.jpg" alt=""></div>
-        <div class="frame wm"><img src="{{R}}assets/img/headon-stripe.jpg" alt="" loading="lazy"></div>
-        <div class="frame wm"><img src="{{R}}assets/img/tandem.jpg" alt="" loading="lazy"></div>
-        <div class="frame"><img src="{{R}}assets/img/harness.jpg" alt="" loading="lazy"></div>
+        <div class="frame wm on"><img src="{{R}}assets/img/three-cars.jpg" alt="Drie BMW driftauto's van Wickedcars op Midland Circuit"></div>
+        <div class="frame wm"><img src="{{R}}assets/img/headon-stripe.jpg" alt="BMW van Wickedcars dwars in de bocht" loading="lazy"></div>
+        <div class="frame wm"><img src="{{R}}assets/img/tandem.jpg" alt="Twee BMW's van Wickedcars driften zij aan zij" loading="lazy"></div>
+        <div class="frame"><img src="{{R}}assets/img/harness.jpg" alt="Interieur van de BMW 325i E46 met kuipstoelen en gordels" loading="lazy"></div>
       </div>
     </div>
     <div class="sentinels" aria-hidden="true"><div data-i="0"></div><div data-i="1"></div><div data-i="2"></div><div data-i="3"></div></div>
@@ -413,7 +463,7 @@ leren = f'''
   </div>
 </section>
 '''
-page('leren', 'Leren driften | Wickedcars',
+page('leren', 'Leren driften op Midland Circuit Lelystad | Wickedcars',
      'Zo gaat een drifttraining bij Wickedcars: van aankomen op Midland Circuit Lelystad tot een volle ronde dwars. 240 euro per persoon, van 11:30 tot 16:30.',
      leren, ['story.js', 'dates.js'])
 
@@ -444,7 +494,7 @@ verhuur = f'''
   </div>
 </section>
 '''
-page('verhuur', 'Verhuur | Wickedcars',
+page('verhuur', 'Driftauto, oprijwagen en trailer huren | Wickedcars',
      'Huur een driftauto, tracktools, een oprijwagen of een trailer bij Wickedcars in Hilversum. Prijzen vanaf 40 euro.',
      verhuur)
 
@@ -474,7 +524,7 @@ web = f'''
   </div>
 </section>
 '''
-page('webshop', 'Webshop | Wickedcars',
+page('webshop', 'Gebruikte BMW-onderdelen voor E30 tot E46 | Wickedcars',
      'Zoek gebruikte en nieuwe BMW-onderdelen voor E30, E36, E39 en E46 uit de voorraad van Wickedcars. Bestel in de webshop of vraag het via WhatsApp.',
      web, ['data/products.js', 'parts.js'])
 
@@ -527,7 +577,7 @@ fotos = f'''
   </div>
 </section>
 '''
-page('fotos', 'Foto\'s en video\'s | Wickedcars',
+page('fotos', 'Foto\'s en video\'s van onze driftauto\'s | Wickedcars',
      'Foto\'s en video van de driftauto\'s van Wickedcars op het circuit. Volg ons op Instagram en Facebook voor meer.',
      fotos)
 
@@ -546,7 +596,12 @@ contact = f'''
   </div>
 </section>
 '''
-page('contact', 'Contact | Wickedcars Hilversum',
+page('contact', 'Contact en route | Wickedcars Hilversum',
      'Wickedcars, Franciscusweg 349-A in Hilversum. Bel of app 035 203 1033, of mail info@wickedcars.nl.',
      contact)
+with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for k, fo, _ in PAGES:
+        f.write(f'  <url><loc>{SITE}{fo}</loc></url>\n')
+    f.write('</urlset>\n')
 print('ok')
