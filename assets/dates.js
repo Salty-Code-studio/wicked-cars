@@ -14,7 +14,7 @@
     if (!nextT.length) $('#bookBtn').remove();
     slots.innerHTML = nextT.length
       ? nextT.map(d => `<div class="slot"><b>${W[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}</b><a href="${WA + encodeURIComponent('Hoi, ik wil meedoen aan de drifttraining op ' + d.toLocaleDateString('nl-NL'))}" target="_blank" rel="noopener">Reserveer</a></div>`).join('')
-      : `<div class="waitlist"><p>De nieuwe data staan nog niet vast. App ons, dan hoor je het als eerste.</p><a class="btn btn-l" href="${WA + encodeURIComponent('Hoi Wickedcars, laat je het weten als er nieuwe data voor de drifttraining zijn?')}" target="_blank" rel="noopener">Hou me op de hoogte</a></div>`;
+      : `<div class="waitlist"><p>De volgende training staat nog niet gepland. Wil je mee? Zet je naam alvast op de lijst.</p><a class="btn btn-l" href="${WA + encodeURIComponent('Hoi Wickedcars, zet me op de lijst voor de volgende drifttraining.')}" target="_blank" rel="noopener">Zet me op de lijst</a></div>`;
   }
 
   const board = $('#board');

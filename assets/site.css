@@ -397,3 +397,5 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
   .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+@media (max-width:620px){.mail-cta .wrap>div{width:100%}}

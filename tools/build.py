@@ -232,10 +232,10 @@ home = f'''
       <a class="btn btn-l" href="verhuur/">Alles over verhuur</a>
     </div>
     <ul class="rv">
-      <li><b>Driftauto</b><em>€500</em></li>
-      <li><b>Tracktools</b><em>€500</em></li>
-      <li><b>Oprijwagen</b><em>€100</em></li>
-      <li><b>Trailer</b><em>€40</em></li>
+      <li><b>Driftauto</b><em><small>vanaf</small>€500</em></li>
+      <li><b>Tracktools</b><em><small>vanaf</small>€500</em></li>
+      <li><b>Oprijwagen</b><em><small>vanaf</small>€100</em></li>
+      <li><b>Trailer</b><em><small>vanaf</small>€40</em></li>
     </ul>
   </div>
 </section>
@@ -349,7 +349,7 @@ drift = f'''
 <section class="page-head">
   <div class="wrap">
     <h1>Driftdagen.</h1>
-    <p>Hier rijden we. Voorbije data haalt de site zelf weg.</p>
+    <p>Hier rijden we dit seizoen.</p>
   </div>
 </section>
 
@@ -454,7 +454,7 @@ web = f'''
   <div class="wrap">
     <div class="parts-top">
       <h1 class="rv">Op voorraad.</h1>
-      <p class="rv">Gebruikte en nieuwe onderdelen, vooral voor de oudere BMW. Kies je chassis of zoek op motorcode. Staat het er niet tussen? Vraag het, vaak hebben we het nog liggen. Bestellen doe je in <a href="https://www.wickedcars.nl/shop/" target="_blank" rel="noopener">de echte webshop</a>.</p>
+      <p class="rv">Gebruikte en nieuwe onderdelen, vooral voor de oudere BMW. Kies je chassis of zoek op motorcode. Staat het er niet tussen? Vraag het, vaak hebben we het nog liggen. Bestellen doe je in <a href="https://www.wickedcars.nl/shop/" target="_blank" rel="noopener">onze webshop</a>.</p>
     </div>
   </div>
 </section>
@@ -517,7 +517,6 @@ fotos = f'''
 <section class="film">
   <div class="wrap">
     <video controls muted loop playsinline preload="none" poster="{{R}}assets/video/poster.jpg"><source src="{{R}}assets/video/hero-1920x1080.webm" type="video/webm"><source src="{{R}}assets/video/hero-1920x1080.mp4" type="video/mp4"></video>
-    <p>Wickedcars op het circuit.</p>
   </div>
 </section>
 
