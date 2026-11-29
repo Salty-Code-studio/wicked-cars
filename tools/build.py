@@ -7,6 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://salty-code-studio.github.io/wicked-cars/'
 WA = 'https://wa.me/31352031033'
 WA_RENT = WA + '?text=Hoi%20Wickedcars%2C%20ik%20wil%20graag%20iets%20huren%3A%20'
+WA_STICKER = WA + '?text=Hoi%20Wickedcars%2C%20ik%20heb%20jullie%20sticker%20gespot%3A%20'
 IG = 'https://www.instagram.com/wickedcars_nl/'
 FB = 'https://www.facebook.com/wickedcars.nl/'
 
@@ -19,6 +20,8 @@ PAGES = [
     ('onderhoud', 'onderhoud-reparatie/', 'Onderhoud &amp; Reparatie'),
     ('webshop', 'webshop/', 'Webshop'),
     ('fotos', 'fotos-videos/', 'Foto\'s &amp; Video\'s'),
+    ('team', 'team/', 'Team'),
+    ('builds', 'builds/', 'Builds'),
     ('contact', 'contact/', 'Contact'),
 ]
 FOLDER = {k: f for k, f, _ in PAGES}
@@ -34,10 +37,10 @@ def nav_html(key, R):
     items = [
         f'<li>{a("home")}</li>',
         f'<li>{a("driftdagen", parent)}<ul class="sub"><li>{a("leren")}</li></ul></li>',
-    ] + [f'<li>{a(k)}</li>' for k in ('verhuur', 'onderhoud', 'webshop', 'fotos', 'contact')]
+    ] + [f'<li>{a(k)}</li>' for k in ('verhuur', 'onderhoud', 'webshop', 'fotos', 'team', 'builds', 'contact')]
     menu = ''.join(
         a(k, 'sub-link' if k == 'leren' else '') for k in
-        ('home', 'driftdagen', 'leren', 'verhuur', 'onderhoud', 'webshop', 'fotos', 'contact'))
+        ('home', 'driftdagen', 'leren', 'verhuur', 'onderhoud', 'webshop', 'fotos', 'team', 'builds', 'contact'))
     return f'''<header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="{R or './'}" aria-label="Wickedcars, naar de homepage"><img src="{R}assets/img/logo-word.png" alt="Wickedcars" width="91" height="22"></a>
@@ -67,7 +70,7 @@ def footer_html(R):
 
 
 OG_IMG = {'home': 'hero-wall.jpg', 'driftdagen': 'three-cars.jpg', 'leren': 'tandem.jpg', 'verhuur': 'rental-compact.jpg',
-          'onderhoud': 'yard.jpg', 'webshop': 'pan-black.jpg', 'fotos': 'panorama.jpg', 'contact': 'wall-pair.jpg'}
+          'onderhoud': 'yard.jpg', 'webshop': 'pan-black.jpg', 'fotos': 'panorama.jpg', 'team': 'smoke.jpg', 'builds': 'harness.jpg', 'contact': 'wall-pair.jpg'}
 
 BUSINESS = {
     '@type': 'AutoRepair', '@id': SITE + '#bedrijf', 'name': 'Wickedcars', 'url': SITE,
@@ -82,6 +85,10 @@ BUSINESS = {
 }
 
 EXTRA_LD = {
+    'team': {'@type': 'Person', '@id': SITE + 'team/#frank', 'name': 'Frank Voorderhake', 'jobTitle': 'Eigenaar',
+             'worksFor': {'@id': SITE + '#bedrijf'}, 'url': SITE + 'team/',
+             'award': ['Dutch Drift League kampioen 2021 en 2022', 'NDC-rijder 2023, 2024 en 2025',
+                       'Winnaar Driftmadness 2023']},
     'leren': {'@type': 'Service', 'name': 'Drifttraining', 'serviceType': 'Drifttraining',
               'provider': {'@id': SITE + '#bedrijf'}, 'areaServed': 'Midland Circuit, Lelystad',
               'offers': {'@type': 'Offer', 'price': '240', 'priceCurrency': 'EUR',
@@ -222,6 +229,46 @@ def g(src, alt, cls, wm=True, pos=None):
     return f'<figure class="{cls}{" wm" if wm else ""}"><img src="{{R}}assets/img/{src}" alt="{alt}" loading="lazy"{style}></figure>'
 
 
+TITLES = '''<ul class="prices titles rv">
+      <li><b>Dutch Drift League</b><span>Kampioen</span><em>2021 en 2022</em></li>
+      <li><b>Nederlands Drift Championship</b><span>NDC-rijder</span><em>2023, 2024 en 2025</em></li>
+      <li><b>Driftmadness</b><span>Winnaar</span><em>2023</em></li>
+    </ul>'''
+
+
+def champ(cta):
+    return f'''<section class="champ">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">Leer driften van een tweevoudig kampioen.</h2>
+      <p class="rv">Frank Voorderhake won de Dutch Drift League in 2021 en 2022. Hij rijdt de wedstrijden en traint leerlingen op Midland Circuit.</p>
+      <div class="links rv">{cta}</div>
+    </div>
+    {TITLES}
+  </div>
+</section>'''
+
+
+CHAMP_HOME = champ('<a class="btn btn-o" href="leren-driften/">Zo gaat een trainingsdag</a><a class="btn btn-l" href="team/">Over Frank</a>')
+CHAMP_LEREN = champ('<a class="btn btn-o" href="#boeken">Boek je plek</a><a class="btn btn-l" href="../team/">Over Frank</a>')
+
+IGROW = f'''<section class="igrow">
+  <div class="wrap">
+    <div class="top">
+      <h2 class="rv">Op Instagram.</h2>
+      <a class="btn btn-o" href="{IG}" target="_blank" rel="noopener">Volg @wickedcars_nl</a>
+    </div>
+    <div class="row rv">
+      <a class="wm" href="{IG}" target="_blank" rel="noopener"><img src="assets/img/smoke.jpg" alt="Zwarte BMW driftend in een wolk rook" loading="lazy"></a>
+      <a class="wm" href="{IG}" target="_blank" rel="noopener"><img src="assets/img/stripe-wet.jpg" alt="BMW met oranje streep op nat asfalt" loading="lazy"></a>
+      <a class="wm" href="{IG}" target="_blank" rel="noopener"><img src="assets/img/wet-pair.jpg" alt="Groene en grijze BMW in een natte bocht" loading="lazy"></a>
+      <a class="wm" href="{IG}" target="_blank" rel="noopener"><img src="assets/img/pair-golden.jpg" alt="Twee BMW's van Wickedcars Rental naast elkaar" loading="lazy"></a>
+    </div>
+    <p class="credit">Foto's uit ons archief. Op Instagram vind je de nieuwste.</p>
+  </div>
+</section>'''
+
+
 # ---------- HOME ----------
 home = f'''
 <section class="hero">
@@ -231,15 +278,17 @@ home = f'''
   <div class="wrap">
     <div class="hero-in">
       <h1><span>We fixen je</span><span class="o">wicked car.</span></h1>
-      <p>BMW-specialist in Hilversum. Onderhoud, motorswaps en reparatie. Andere merken zijn ook welkom.</p>
+      <p>BMW-specialist in Hilversum. Onderhoud, motorswaps en reparatie. Andere merken zijn ook welkom.<br><strong>Leer driften van een tweevoudig kampioen.</strong></p>
       <div class="ctas">
         <a class="btn btn-o" href="onderhoud-reparatie/#afspraak">Afspraak maken</a>
         <a class="btn btn-l" href="leren-driften/">Leren driften</a>
       </div>
     </div>
-    <div class="hero-aside"><b>Franciscusweg 349-A</b>Hilversum<br><a href="tel:+31352031033">035 203 1033</a></div>
+    <div class="hero-aside"><b>Dutch Drift League kampioen</b>2021 en 2022<br><br><b>Franciscusweg 349-A</b>Hilversum<br><a href="tel:+31352031033">035 203 1033</a></div>
   </div>
 </section>
+
+{CHAMP_HOME}
 
 <section class="intro">
   <div class="wrap">
@@ -310,6 +359,15 @@ home = f'''
   </div>
 </section>
 
+{IGROW}
+
+<section class="mail-cta">
+  <div class="wrap">
+    <div><h2>Spot de sticker.</h2><p>Zie je onze sticker op een auto? Stuur ons de foto.</p></div>
+    <div class="links"><a class="btn btn-o" href="{WA_STICKER}" target="_blank" rel="noopener">Stuur je foto</a><a class="btn btn-l" href="fotos-videos/#sticker">Bekijk de muur</a></div>
+  </div>
+</section>
+
 {CAUSE}
 
 <section class="strip">
@@ -321,7 +379,7 @@ home = f'''
 </section>
 '''.replace('beletttering', 'belettering')
 page('home', 'BMW-specialist en drifttraining in Hilversum | Wickedcars',
-     'BMW-onderhoud, motorswaps en reparatie in Hilversum. Leer driften op Midland Circuit Lelystad. Gebruikte BMW-onderdelen voor E30, E36, E39 en E46.',
+     'BMW-onderhoud en motorswaps in Hilversum. Leer driften van een tweevoudig Dutch Drift League kampioen op Midland Circuit Lelystad.',
      home, ['data/products.js', 'parts.js'], og='Wickedcars | We fixen je wicked car')
 
 # ---------- ONDERHOUD ----------
@@ -434,6 +492,8 @@ leren = f'''
   </div>
 </section>
 
+{CHAMP_LEREN}
+
 <section class="story" id="driften">
   <div class="pin" style="margin-top:0">
     <div class="stage">
@@ -454,6 +514,7 @@ leren = f'''
   </div>
 </section>
 
+<div id="boeken"></div>
 {TRAIN.format(extra='')}
 
 <section class="mail-cta">
@@ -464,7 +525,7 @@ leren = f'''
 </section>
 '''
 page('leren', 'Leren driften op Midland Circuit Lelystad | Wickedcars',
-     'Zo gaat een drifttraining bij Wickedcars: van aankomen op Midland Circuit Lelystad tot een volle ronde dwars. 240 euro per persoon, van 11:30 tot 16:30.',
+     'Leer driften van een tweevoudig Dutch Drift League kampioen. Op Midland Circuit Lelystad, 240 euro per persoon, van 11:30 tot 16:30.',
      leren, ['story.js', 'dates.js'])
 
 # ---------- VERHUUR ----------
@@ -564,6 +625,20 @@ fotos = f'''
   </div>
 </section>
 
+<section class="sticker" id="sticker">
+  <div class="wrap">
+    <div class="side">
+      <h2 class="rv">Spot de sticker.</h2>
+      <ul class="rv"><li>Zie je een Wickedcars-sticker op een auto?</li><li>Maak een foto.</li><li>Stuur hem via WhatsApp.</li><li>De beste foto's komen op de muur.</li></ul>
+      <a class="btn btn-o" href="{WA_STICKER}" target="_blank" rel="noopener">Stuur je foto</a>
+    </div>
+    <div class="wall rv">
+      <span></span><span></span><span></span>
+      <p>De muur is nog leeg. Jouw foto kan de eerste zijn.</p>
+    </div>
+  </div>
+</section>
+
 <section class="film">
   <div class="wrap">
     <video controls muted loop playsinline preload="none" poster="{{R}}assets/video/poster.jpg"><source src="{{R}}assets/video/hero-1920x1080.webm" type="video/webm"><source src="{{R}}assets/video/hero-1920x1080.mp4" type="video/mp4"></video>
@@ -599,6 +674,74 @@ contact = f'''
 page('contact', 'Contact en route | Wickedcars Hilversum',
      'Wickedcars, Franciscusweg 349-A in Hilversum. Bel of app 035 203 1033, of mail info@wickedcars.nl.',
      contact)
+# ---------- TEAM ----------
+team = f'''
+<section class="page-head">
+  <div class="wrap">
+    <h1>Frank Voorderhake.</h1>
+    <p>Eigenaar en coureur van Wickedcars.</p>
+  </div>
+</section>
+
+<section class="rent">
+  <div class="ph wm"><img src="{{R}}assets/img/three-cars.jpg" alt="Drie BMW driftauto's van Wickedcars op Midland Circuit" loading="lazy" style="object-position:50% 55%"></div>
+  <div class="bd">
+    <p>Frank runt de werkplaats in Hilversum. Hij rijdt zelf de wedstrijdauto's. Op Midland Circuit Lelystad traint hij leerlingen.</p>
+    {TITLES}
+    <div class="links"><a class="btn btn-o" href="{{R}}leren-driften/">Leer driften</a><a class="btn btn-l" href="{{R}}builds/">Onze builds</a></div>
+  </div>
+</section>
+
+<section class="social">
+  <div class="wrap">
+    <h2 class="rv">Samenwerkingen.</h2>
+    <a href="https://www.instagram.com/selldesigns_/" target="_blank" rel="noopener"><b>Sell Designs</b><span>@selldesigns_ op Instagram</span></a>
+    <a href="https://www.instagram.com/ecocarcleaners/" target="_blank" rel="noopener"><b>Eco Car Cleaners</b><span>@ecocarcleaners op Instagram</span></a>
+  </div>
+</section>
+'''
+page('team', 'Frank Voorderhake, eigenaar en coureur | Wickedcars',
+     'Frank Voorderhake is eigenaar van Wickedcars en Dutch Drift League kampioen 2021 en 2022. NDC-rijder in 2023, 2024 en 2025.',
+     team)
+
+# ---------- BUILDS ----------
+builds = f'''
+<section class="page-head">
+  <div class="wrap">
+    <h1>Builds.</h1>
+    <p>Onze projectauto's. Volg de opbouw, stap voor stap.</p>
+  </div>
+</section>
+
+<section class="rent rev build">
+  <div class="ph"><img src="{{R}}assets/img/harness.jpg" alt="Interieur van een BMW 325i E46 met kuipstoel en oranje gordels. Dit is onze driftauto, niet de build zelf." loading="lazy"></div>
+  <div class="bd">
+    <h2 class="rv">BMW 318i E46 met M54-swap.</h2>
+    <ul class="specs rv">
+      <li><b>Auto</b><span>BMW 318i E46</span></li>
+      <li><b>Motor</b><span>M54</span></li>
+      <li><b>Donor</b><span>BMW X3 3.0i</span></li>
+      <li><b>Gebouwd op</b><span>Bonaire</span></li>
+      <li><b>Onderdelen</b><span>Van Wickedcars</span></li>
+      <li><b>Status</b><span>In opbouw</span></li>
+    </ul>
+    <p>Dit is een buildserie. We filmen de opbouw, zodat je kunt meekijken.</p>
+    <div class="links"><a class="btn btn-o" href="{IG}" target="_blank" rel="noopener">Volg @wickedcars_nl</a><a class="btn btn-l" href="{{R}}webshop/">Onderdelen</a></div>
+    <p class="credit">De foto toont onze driftauto, niet deze build.</p>
+  </div>
+</section>
+
+<section class="mail-cta">
+  <div class="wrap">
+    <div><h2>Een swap laten doen?</h2><p>Motorswaps zijn ons vak. Vraag naar de mogelijkheden.</p></div>
+    <div class="links"><a class="btn btn-o" href="{{R}}onderhoud-reparatie/#afspraak">Afspraak maken</a></div>
+  </div>
+</section>
+'''
+page('builds', 'Builds: BMW 318i E46 met M54-swap | Wickedcars',
+     'Volg de opbouw van een BMW 318i E46 met M54-swap uit een X3 3.0i, gebouwd op Bonaire met onderdelen van Wickedcars.',
+     builds)
+
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for k, fo, _ in PAGES:
