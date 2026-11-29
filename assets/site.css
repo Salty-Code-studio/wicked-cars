@@ -186,7 +186,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:none}
 .prices span{grid-column:1;color:var(--ink-3);font-size:14.5px}
 .prices em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-family:var(--display);font-weight:900;font-size:34px;color:var(--orange-text);text-align:right;line-height:1}
 .prices em small{display:block;font-family:var(--body);font-size:12px;font-weight:600;color:var(--ink-3)}
-@media (max-width:900px){.rent{grid-template-columns:1fr}.rent .ph{min-height:300px}}
+@media (max-width:900px){.rent{grid-template-columns:minmax(0,1fr)}.rent .ph{min-height:300px}}
 
 /* onderdelen */
 .parts{padding:clamp(80px,10vw,140px) 0}
@@ -367,13 +367,13 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 .film video{width:100%;max-height:78svh;aspect-ratio:16/9;object-fit:cover;background:var(--bg-2);display:block}
 .film p{font-size:14px;color:var(--ink-3);margin-top:10px}
 .social{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0}
-.social .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.social a{display:flex;justify-content:space-between;align-items:end;gap:16px;border:1px solid var(--line);padding:clamp(22px,3vw,40px);min-height:180px;transition:border-color .2s,background .2s}
+.social .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.social a{min-width:0;flex-wrap:wrap;display:flex;justify-content:space-between;align-items:end;gap:16px;border:1px solid var(--line);padding:clamp(22px,3vw,40px);min-height:180px;transition:border-color .2s,background .2s}
 .social a:hover{border-color:var(--orange);background:var(--bg-2)}
 .social b{font-family:var(--display);font-weight:900;font-size:clamp(40px,5vw,72px);text-transform:uppercase;line-height:.95}
 .social span{color:var(--ink-2);font-size:15px}
 .social .ar{font-size:28px;color:var(--orange-text)}
-@media (max-width:620px){.social .wrap{grid-template-columns:1fr}}
+@media (max-width:620px){.social .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* contact page */
 .contact.inner{padding-top:calc(68px + clamp(40px,6vw,90px))}
@@ -407,7 +407,8 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 .champ h2{font-size:clamp(48px,6.4vw,100px);margin-bottom:22px}
 .champ p{color:var(--ink-2);max-width:44ch;margin-bottom:28px}
 .titles{margin-bottom:28px}
-.titles em{font-size:clamp(24px,2.6vw,34px)}
+.titles em{font-size:clamp(24px,2.6vw,34px);white-space:nowrap}
+@media (max-width:620px){.titles em{font-size:22px}}
 .rent .bd .titles{margin:6px 0 28px}
 .hero p strong{color:var(--ink)}
 @media (max-width:900px){.champ .wrap{grid-template-columns:1fr}}
@@ -434,6 +435,7 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 
 /* team: collaborations heading */
 .social h2{grid-column:1/-1;margin-bottom:18px}
+@media (max-width:620px){.social h2{font-size:clamp(30px,10vw,44px)}}
 
 /* builds */
 .rent.build h2{font-size:clamp(38px,4.4vw,64px);margin-bottom:22px}
