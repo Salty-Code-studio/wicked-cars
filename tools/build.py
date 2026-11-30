@@ -314,7 +314,7 @@ home = f'''
       {GROUPS}
       <p class="rv" style="margin-top:34px">Benieuwd wat we allemaal doen? <a class="next-link" href="onderhoud-reparatie/">Bekijk onderhoud en reparatie.</a></p>
     </div>
-    <figure class="rv teaser-photo"><img src="assets/img/cage.jpg" alt="Interieur van een driftauto met oranje rolkooi en kuipstoelen" loading="lazy" width="1400" height="788"></figure>
+    <figure class="rv teaser-photo"><img src="assets/img/harness.jpg" alt="Stuur, dashboard en kuipstoelen van een BMW E46 driftauto van Wickedcars" loading="lazy" width="1000" height="1778"></figure>
   </div>
 </section>
 
