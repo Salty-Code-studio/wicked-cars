@@ -12,6 +12,9 @@ IG = 'https://www.instagram.com/wickedcars_nl/'
 FB = 'https://www.facebook.com/wickedcars.nl/'
 
 # key, folder, label
+import hashlib as _h
+ASSET_V = _h.md5(b''.join(open(os.path.join(ROOT, 'assets', f), 'rb').read() for f in ('site.css', 'site.js'))).hexdigest()[:8]
+
 PAGES = [
     ('home', '', 'Home'),
     ('driftdagen', 'driftdagen/', 'Driftdagen'),
@@ -143,7 +146,7 @@ def page(key, title, desc, body, scripts=(), og=None):
 <link rel="icon" href="{R}assets/img/favicon.jpg">
 {('<link rel="preload" as="image" href="' + R + 'assets/video/poster.jpg">') if key == 'home' else ''}
 <link href="{R}fonts/archivo-big-shoulders-display-1551d5.css" rel="stylesheet">
-<link rel="stylesheet" href="{R}assets/site.css">
+<link rel="stylesheet" href="{R}assets/site.css?v={ASSET_V}">
 </head>
 <body>
 
@@ -155,7 +158,7 @@ def page(key, title, desc, body, scripts=(), og=None):
 
 {footer_html(R)}
 
-<script src="{R}assets/site.js"></script>
+<script src="{R}assets/site.js?v={ASSET_V}"></script>
 {scripts_html}
 </body>
 </html>
