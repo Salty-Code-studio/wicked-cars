@@ -186,7 +186,8 @@ TRAIN = '''<section class="train {extra}">
       <div class="when">
         <h4>Volgende data</h4>
         <div id="slots"></div>
-        <a class="btn btn-o book" id="bookBtn" href="https://www.wickedcars.nl/product/driften/" target="_blank" rel="noopener">Boek je plek</a>
+        <p class="next-hint" id="bookHint">Kies een datum. Je boekt je plek op wickedcars.nl.</p>
+        <a class="btn btn-o book" id="bookBtn" href="https://www.wickedcars.nl/product/driften/" target="_blank" rel="noopener">Boek je trainingsdag</a>
       </div>
     </div>
   </div>
@@ -199,7 +200,8 @@ CAUSE = '''<section class="cause">
       <h2>Win een BMW&nbsp;1&nbsp;Serie.</h2>
       <p>Een winactie voor het Diabetes Fonds. Selma van Sell Designs kreeg een jaar geleden de diagnose diabetes type 1. Met deze actie zetten we daar samen iets positiefs tegenover.</p>
       <div class="figs"><div><b>€2,50</b><span>per lot</span></div><div><b>100%</b><span>gaat naar het Diabetes Fonds</span></div></div>
-      <a class="btn btn-o" href="https://www.wickedcars.nl/product/lootje/" target="_blank" rel="noopener">Koop loten</a>
+      <p class="next-hint">Je bestelt de loten op wickedcars.nl.</p>
+      <a class="btn btn-o" href="https://www.wickedcars.nl/product/lootje/" target="_blank" rel="noopener">Koop loten voor het Diabetes Fonds</a>
     </div>
   </div>
 </section>'''
@@ -245,21 +247,21 @@ def champ(cta):
     <div>
       <h2 class="rv">Leer driften van een tweevoudig kampioen.</h2>
       <p class="rv">Frank Voorderhake won de Dutch Drift League in 2021 en 2022. Hij rijdt de wedstrijden. Op Midland Circuit Lelystad geven we drifttraining.</p>
-      <div class="links rv">{cta}</div>
+      <p class="rv">{cta}</p>
     </div>
     {TITLES}
   </div>
 </section>'''
 
 
-CHAMP_HOME = champ('<a class="btn btn-o" href="leren-driften/">Zo gaat een trainingsdag</a><a class="btn btn-l" href="team/">Over Frank</a>')
-CHAMP_LEREN = champ('<a class="btn btn-o" href="#boeken">Boek je plek</a><a class="btn btn-l" href="../team/">Over Frank</a>')
+CHAMP_HOME = champ('Wil je meer weten over Frank? <a class="next-link" href="team/">Lees hoe hij rijdt en bouwt.</a>')
+CHAMP_LEREN = champ('Wil je meer weten over Frank? <a class="next-link" href="../team/">Lees hoe hij rijdt en bouwt.</a>')
 
 IGROW = f'''<section class="igrow">
   <div class="wrap">
     <div class="top">
       <h2 class="rv">Op Instagram.</h2>
-      <a class="btn btn-o" href="{IG}" target="_blank" rel="noopener">Volg @wickedcars_nl</a>
+      <p class="credit" style="margin:0"><a class="next-link" href="{IG}" target="_blank" rel="noopener">Volg @wickedcars_nl op Instagram.</a></p>
     </div>
     <div class="row rv">
       <a class="wm" href="{IG}" target="_blank" rel="noopener"><img src="assets/img/smoke.jpg" alt="Zwarte BMW driftend in een wolk rook" loading="lazy"></a>
@@ -282,9 +284,9 @@ home = f'''
     <div class="hero-in">
       <h1><span>We fixen je</span><span class="o">wicked car.</span></h1>
       <p>BMW-specialist in Hilversum. Onderhoud, motorswaps en reparatie. Andere merken zijn ook welkom.</p>
+      <p class="next-hint">Vul je kenteken in. Je bericht opent in WhatsApp, dan kun je het nog aanpassen.</p>
       <div class="ctas">
-        <a class="btn btn-o" href="onderhoud-reparatie/#afspraak">Afspraak maken</a>
-        <a class="btn btn-l" href="leren-driften/">Leren driften</a>
+        <a class="btn btn-o" href="onderhoud-reparatie/#afspraak">Plan je beurt via WhatsApp</a>
       </div>
     </div>
   </div>
@@ -310,7 +312,7 @@ home = f'''
       <h2 class="rv">Motorische problemen?</h2>
       <p class="lead rv">Wij lossen ze graag voor je op. Andere garages vragen vaak de hoofdprijs. Bij ons ben je voordeliger uit.</p>
       {GROUPS}
-      <div class="links" style="margin-top:34px"><a class="btn btn-o" href="onderhoud-reparatie/">Onderhoud en reparatie</a><a class="btn btn-l" href="onderhoud-reparatie/#afspraak">Afspraak maken</a></div>
+      <p class="rv" style="margin-top:34px">Benieuwd wat we allemaal doen? <a class="next-link" href="onderhoud-reparatie/">Bekijk onderhoud en reparatie.</a></p>
     </div>
     <figure class="rv teaser-photo"><img src="assets/img/cage.jpg" alt="Interieur van een driftauto met oranje rolkooi en kuipstoelen" loading="lazy" width="1400" height="788"></figure>
   </div>
@@ -322,7 +324,9 @@ home = f'''
     <h2 class="rv">Leer driften.</h2>
     <div class="big">€240</div>
     <p>Per persoon, van 11:30 tot 16:30 op Midland Circuit in Lelystad. Je begint bij nul en gaat naar huis met een volle ronde dwars.</p>
-    <div class="links"><a class="btn btn-o" href="leren-driften/">Zo gaat een trainingsdag</a><a class="btn btn-l" href="driftdagen/">Driftdagen en agenda</a></div>
+    <p class="next-hint">Bekijk hoe de dag gaat en kies een datum.</p>
+    <div class="links"><a class="btn btn-o" href="leren-driften/#boeken">Boek je trainingsdag</a></div>
+    <p class="next-after">Liever eerst kijken? <a class="next-link" href="driftdagen/">Bekijk de driftagenda.</a></p>
   </div>
 </section>
 
@@ -330,7 +334,9 @@ home = f'''
   <div class="wrap">
     <div>
       <h2 class="rv">Te huur.</h2>
-      <a class="btn btn-l" href="verhuur/">Alles over verhuur</a>
+      <p class="next-hint">Stuur wat je wilt huren en voor welke datum.</p>
+      <a class="btn btn-o" href="{WA_RENT}" target="_blank" rel="noopener">Vraag beschikbaarheid via WhatsApp</a>
+      <p class="next-after">Eerst de details? <a class="next-link" href="verhuur/">Bekijk de verhuur.</a></p>
     </div>
     <ul class="rv">
       <li><b>Driftauto</b><em><small>vanaf</small>€500</em></li>
@@ -348,14 +354,14 @@ home = f'''
       <p class="rv">Gebruikte en nieuwe onderdelen, vooral voor de oudere BMW. Staat het er niet tussen? Vraag het, vaak hebben we het nog liggen.</p>
     </div>
     <div class="grid" id="teaserGrid" aria-live="polite"></div>
-    <div class="grid-foot"><p>Een greep uit de webshop.</p><a class="btn btn-o" href="webshop/">Alle onderdelen</a></div>
+    <div class="grid-foot"><p class="next-hint">Zoek op chassis of motorcode. Staat het er niet tussen, vraag het ons.</p><a class="btn btn-o" href="webshop/">Zoek je onderdeel</a></div>
   </div>
 </section>
 
 <section class="fotos-teaser">
   <div class="mosaic">
     <figure class="m-main wm"><img src="assets/img/hero-wall.jpg" alt="Grijze BMW E36 met oranje streep in een natte bocht" loading="lazy"></figure>
-    <div class="m-text"><h2>Foto's en video's.</h2><div><a class="btn btn-l" href="fotos-videos/">Bekijk de foto's</a></div></div>
+    <div class="m-text"><h2>Foto's en video's.</h2><p><a class="next-link" href="fotos-videos/">Bekijk alle foto's en video's.</a></p></div>
     <figure class="wm"><img src="assets/img/compact-track.jpg" alt="BMW Compact met Wickedcars-beletttering in een bocht" loading="lazy"></figure>
     <figure class="wm"><img src="assets/img/green-pink.jpg" alt="Groene en roze BMW E36 langs de muur" loading="lazy"></figure>
   </div>
@@ -365,8 +371,8 @@ home = f'''
 
 <section class="mail-cta">
   <div class="wrap">
-    <div><h2>Spot de sticker.</h2><p>Zie je onze sticker op een auto? Stuur ons de foto.</p></div>
-    <div class="links"><a class="btn btn-o" href="{WA_STICKER}" target="_blank" rel="noopener">Stuur je foto</a><a class="btn btn-l" href="{IG}" target="_blank" rel="noopener">Volg @wickedcars_nl</a></div>
+    <div><h2>Spot de sticker.</h2><p>Zie je onze sticker op een auto? Stuur ons de foto via WhatsApp.</p></div>
+    <div class="links"><a class="btn btn-o" href="{WA_STICKER}" target="_blank" rel="noopener">Stuur je foto via WhatsApp</a></div>
   </div>
 </section>
 
@@ -376,7 +382,7 @@ home = f'''
   <div class="wrap">
     <h2>Kom langs.</h2>
     <div class="lines"><a href="tel:+31352031033">035 203 1033</a><a href="mailto:info@wickedcars.nl">info@wickedcars.nl</a><span>Franciscusweg 349-A, Hilversum</span></div>
-    <a class="btn btn-o" href="contact/">Contact en route</a>
+    <p class="next-after" style="margin:0">Weten hoe je er komt? <a class="next-link" href="contact/">Bekijk de route.</a></p>
   </div>
 </section>
 '''.replace('beletttering', 'belettering')
@@ -391,7 +397,7 @@ ond = f'''
     <h1>Motorische problemen?</h1>
     <div>
       <p>Wij lossen ze graag voor je op. Andere garages vragen vaak de hoofdprijs. Bij ons ben je voordeliger uit.</p>
-      <div class="links" style="margin-top:22px"><a class="btn btn-o" href="#afspraak">Afspraak maken</a></div>
+      <p style="margin-top:22px">Klaar om te plannen? <a class="next-link" href="#afspraak">Vul je kenteken in.</a></p>
     </div>
   </div>
 </section>
@@ -443,6 +449,7 @@ ond = f'''
         <div class="field full"><label for="f-job">Wat moet er gebeuren?</label>
           <select id="f-job" name="job"><option>Onderhoud</option><option>Motorswap</option><option>Reparatie of storing</option><option>Uitlezen of programmeren</option><option>Uitlijnen of banden</option><option>Iets anders</option></select></div>
         <div class="field full"><label for="f-note">Toelichting</label><textarea id="f-note" name="note" rows="3" placeholder="Bijvoorbeeld: motorlampje brandt sinds gisteren"></textarea><small>Niet verplicht, maar zo kunnen we je meteen goed antwoorden.</small></div>
+        <p class="next-hint">Je bericht opent in WhatsApp. Daar druk je zelf op verzenden.</p>
         <button class="btn btn-o" type="submit">Verder in WhatsApp</button>
         <p class="alt">Of mail <a href="mailto:info@wickedcars.nl">info@wickedcars.nl</a></p>
       </form>
@@ -476,8 +483,7 @@ drift = f'''
 
 <section class="mail-cta">
   <div class="wrap">
-    <div><h2>Organiseer je een driftevent?</h2><p>Mail ons en we zetten het erbij.</p></div>
-    <div class="links"><a class="btn btn-o" href="mailto:info@wickedcars.nl?subject=Driftevent">Mail ons</a><a class="btn btn-l" href="{{R}}leren-driften/">Zo gaat een trainingsdag</a></div>
+    <div><h2>Organiseer je een driftevent?</h2><p>Mail ons en we zetten het erbij. <a class="next-link" href="mailto:info@wickedcars.nl?subject=Driftevent">Mail je event naar info@wickedcars.nl.</a></p></div>
   </div>
 </section>
 '''
@@ -521,8 +527,8 @@ leren = f'''
 
 <section class="mail-cta">
   <div class="wrap">
-    <div><h2>Wanneer rijden we?</h2><p>Kijk in de agenda voor de volgende driftdagen en events.</p></div>
-    <div class="links"><a class="btn btn-l" href="{{R}}driftdagen/">Naar de agenda</a></div>
+    <div><h2>Wanneer rijden we?</h2><p>In de agenda staan de volgende driftdagen en events.</p></div>
+    <p class="next-after">Liever eerst kijken? <a class="next-link" href="{{R}}driftdagen/">Bekijk de driftagenda.</a></p>
   </div>
 </section>
 '''
@@ -543,7 +549,8 @@ verhuur = f'''
   <div class="ph"><img src="{{R}}assets/img/rental-compact.jpg" alt="Zwarte BMW Compact met Wickedcars Rental-belettering" loading="lazy"></div>
   <div class="bd">
     {PRICES}
-    <div><a class="btn btn-o" href="{WA_RENT}" target="_blank" rel="noopener">Vraag beschikbaarheid</a></div>
+    <p class="next-hint">Stuur wat je wilt huren en voor welke datum.</p>
+    <div><a class="btn btn-o" href="{WA_RENT}" target="_blank" rel="noopener">Vraag beschikbaarheid via WhatsApp</a></div>
   </div>
 </section>
 
@@ -582,7 +589,11 @@ web = f'''
     <div class="grid" id="grid" aria-live="polite"></div>
     <div class="grid-foot">
       <p id="info"></p>
-      <div class="links"><button class="btn btn-l" id="more">Meer laden</button><a class="btn btn-o" href="https://www.wickedcars.nl/shop/" target="_blank" rel="noopener">Hele webshop</a></div>
+      <div class="foot-next">
+        <button class="next-link" id="more" type="button">Toon meer onderdelen</button>
+        <p class="next-hint">Gevonden wat je zoekt? Je bestelt in de webshop op wickedcars.nl.</p>
+        <a class="btn btn-o" href="https://www.wickedcars.nl/shop/" target="_blank" rel="noopener">Bestel in de webshop</a>
+      </div>
     </div>
   </div>
 </section>
@@ -632,7 +643,7 @@ fotos = f'''
     <div class="side">
       <h2 class="rv">Spot de sticker.</h2>
       <ul class="rv"><li>Zie je een Wickedcars-sticker op een auto?</li><li>Maak een foto.</li><li>Stuur hem via WhatsApp.</li></ul>
-      <a class="btn btn-o" href="{WA_STICKER}" target="_blank" rel="noopener">Stuur je foto</a>
+      <a class="btn btn-o" href="{WA_STICKER}" target="_blank" rel="noopener">Stuur je foto via WhatsApp</a>
     </div>
     <div class="wall rv">
       <span></span><span></span><span></span>
@@ -665,7 +676,9 @@ contact = f'''
     <div>
       <h1 class="rv" style="margin-bottom:26px">Kom langs.</h1>
       {LINES.format(cls='big-lines')}
-      <div class="actions"><a class="btn btn-o" href="{WA}" target="_blank" rel="noopener">Stuur een WhatsApp</a><a class="btn btn-l" href="mailto:info@wickedcars.nl">Stuur een mail</a></div>
+      <p class="next-hint">Stuur je vraag via WhatsApp. Of bel 035 203 1033.</p>
+      <div class="actions"><a class="btn btn-o" href="{WA}" target="_blank" rel="noopener">Stuur je vraag via WhatsApp</a></div>
+      <p class="next-after">Liever mailen? <a class="next-link" href="mailto:info@wickedcars.nl">Mail info@wickedcars.nl.</a></p>
     </div>
     <div class="map">
       <iframe title="Kaart van Wickedcars aan de Franciscusweg in Hilversum" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=5.1361%2C52.2073%2C5.1561%2C52.2173&amp;layer=mapnik&amp;marker=52.2123%2C5.1462"></iframe>
@@ -690,7 +703,9 @@ team = f'''
   <div class="bd">
     <p>Frank runt de werkplaats in Hilversum. Hij rijdt zelf de wedstrijdauto's. Op Midland Circuit Lelystad geven we drifttraining.</p>
     {TITLES}
-    <div class="links"><a class="btn btn-o" href="{{R}}leren-driften/">Leer driften</a><a class="btn btn-l" href="{{R}}builds/">Onze builds</a></div>
+    <p class="next-hint">Rij mee op Midland Circuit Lelystad. Kies een datum.</p>
+    <div class="links"><a class="btn btn-o" href="{{R}}leren-driften/#boeken">Boek je trainingsdag</a></div>
+    <p class="next-after">Benieuwd wat we bouwen? <a class="next-link" href="{{R}}builds/">Bekijk onze builds.</a></p>
   </div>
 </section>
 
@@ -726,16 +741,15 @@ builds = f'''
       <li><b>Gebouwd op</b><span>Bonaire</span></li>
       <li><b>Status</b><span>In opbouw</span></li>
     </ul>
-    <p>Dit is een buildserie. De opbouw wordt gefilmd. Volg hem op Instagram.</p>
-    <div class="links"><a class="btn btn-o" href="{IG}" target="_blank" rel="noopener">Volg @wickedcars_nl</a><a class="btn btn-l" href="{{R}}webshop/">Onderdelen</a></div>
+    <p>Dit is een buildserie. De opbouw wordt gefilmd. <a class="next-link" href="{IG}" target="_blank" rel="noopener">Volg hem op Instagram.</a> Onderdelen voor je eigen build vind je in <a class="next-link" href="{{R}}webshop/">de webshop</a>.</p>
     <p class="credit">De foto toont onze driftauto, niet deze build.</p>
   </div>
 </section>
 
 <section class="mail-cta">
   <div class="wrap">
-    <div><h2>Een swap laten doen?</h2><p>Motorswaps zijn ons vak. Vraag naar de mogelijkheden.</p></div>
-    <div class="links"><a class="btn btn-o" href="{{R}}onderhoud-reparatie/#afspraak">Afspraak maken</a></div>
+    <div><h2>Een swap laten doen?</h2><p>Motorswaps zijn ons vak. Vul je kenteken en wat je wilt laten doen in. Je bericht opent in WhatsApp.</p></div>
+    <div class="links"><a class="btn btn-o" href="{{R}}onderhoud-reparatie/#afspraak">Plan je swap via WhatsApp</a></div>
   </div>
 </section>
 '''

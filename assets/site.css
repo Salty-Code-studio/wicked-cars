@@ -447,3 +447,17 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 .rent.build .credit{margin-top:18px}
 
 .titles b{font-size:clamp(17px,1.6vw,21px)}
+
+/* one next step per section */
+.next-hint{color:var(--ink-2);font-size:16px;max-width:44ch;margin:0 0 14px}
+.hero p.next-hint{color:var(--ink);margin:-8px 0 14px}
+.band .when .next-hint{margin:0;font-size:15px}
+.next-after{color:var(--ink-2);margin-top:16px}
+.next-link{display:inline;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;transition:color .2s}
+.next-link:hover{color:var(--orange-text)}
+.foot-next{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.foot-next .next-link{margin-bottom:14px}
+.foot-next .next-hint{margin:0 0 10px}
+.grid-foot .next-hint{margin:0}
+.form .next-hint{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink-3)}
+.champ p.rv:last-of-type{margin-top:18px}
