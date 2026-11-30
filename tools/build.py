@@ -233,9 +233,9 @@ def g(src, alt, cls, wm=True, pos=None):
 
 
 TITLES = '''<ul class="prices titles rv">
-      <li><b>Dutch Drift League</b><span>Kampioen</span><em>2021 en 2022</em></li>
-      <li><b>NDC</b><span>Rijder</span><em>2023, 2024 en 2025</em></li>
-      <li><b>Driftmadness</b><span>Winnaar</span><em>2023</em></li>
+      <li><b>Dutch Drift League kampioen</b><em>2021 en 2022</em></li>
+      <li><b>NDC-rijder</b><em>2023, 2024 en 2025</em></li>
+      <li><b>Winnaar Driftmadness</b><em>2023</em></li>
     </ul>'''
 
 
@@ -287,7 +287,6 @@ home = f'''
         <a class="btn btn-l" href="leren-driften/">Leren driften</a>
       </div>
     </div>
-    <div class="hero-aside"><b>Dutch Drift League kampioen</b>2021 en 2022<br><br><b>Franciscusweg 349-A</b>Hilversum<br><a href="tel:+31352031033">035 203 1033</a></div>
   </div>
 </section>
 
