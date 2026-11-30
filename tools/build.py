@@ -201,7 +201,7 @@ CAUSE = '''<section class="cause">
       <p>Een winactie voor het Diabetes Fonds. Selma van Sell Designs kreeg een jaar geleden de diagnose diabetes type 1. Met deze actie zetten we daar samen iets positiefs tegenover.</p>
       <div class="figs"><div><b>€2,50</b><span>per lot</span></div><div><b>100%</b><span>gaat naar het Diabetes Fonds</span></div></div>
       <p class="next-hint">Je bestelt de loten op wickedcars.nl.</p>
-      <a class="btn btn-o" href="https://www.wickedcars.nl/product/lootje/" target="_blank" rel="noopener">Koop loten voor het Diabetes Fonds</a>
+      <a class="next-link" href="https://www.wickedcars.nl/product/lootje/" target="_blank" rel="noopener">Koop loten voor het Diabetes Fonds.</a>
     </div>
   </div>
 </section>'''
@@ -354,7 +354,7 @@ home = f'''
       <p class="rv">Gebruikte en nieuwe onderdelen, vooral voor de oudere BMW. Staat het er niet tussen? Vraag het, vaak hebben we het nog liggen.</p>
     </div>
     <div class="grid" id="teaserGrid" aria-live="polite"></div>
-    <div class="grid-foot"><p class="next-hint">Zoek op chassis of motorcode. Staat het er niet tussen, vraag het ons.</p><a class="btn btn-o" href="webshop/">Zoek je onderdeel</a></div>
+    <div class="grid-foot"><p class="next-hint">Zoek op chassis of motorcode. <a class="next-link" href="webshop/">Zoek je onderdeel.</a></p></div>
   </div>
 </section>
 
@@ -676,7 +676,7 @@ contact = f'''
     <div>
       <h1 class="rv" style="margin-bottom:26px">Kom langs.</h1>
       {LINES.format(cls='big-lines')}
-      <p class="next-hint">Stuur je vraag via WhatsApp. Of bel 035 203 1033.</p>
+      <p class="next-hint">Liever bellen? 035 203 1033.</p>
       <div class="actions"><a class="btn btn-o" href="{WA}" target="_blank" rel="noopener">Stuur je vraag via WhatsApp</a></div>
       <p class="next-after">Liever mailen? <a class="next-link" href="mailto:info@wickedcars.nl">Mail info@wickedcars.nl.</a></p>
     </div>
