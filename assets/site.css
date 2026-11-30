@@ -457,3 +457,13 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 .btn-o::after{transform:scaleX(1)}
 .nav .btn::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.btn::after{transition:none}}
+
+/* windshield-strip wordmark */
+.hero .sunstrip{position:absolute;top:68px;left:0;right:0;background:linear-gradient(180deg,rgba(14,14,15,.82),rgba(14,14,15,.62));padding:clamp(10px,1.4vw,20px) 0 clamp(8px,1.1vw,16px);border-bottom:1px solid rgba(255,255,255,.06);animation:up 1s .05s var(--ease) both}
+.hero .mark{line-height:0}
+.hero .mark svg{width:100%;height:auto;display:block;overflow:visible}
+.hero .mark text{font-family:var(--display);font-weight:900;font-size:200px;fill:var(--orange);paint-order:stroke;stroke:rgba(14,14,15,.35);stroke-width:2px}
+.hero .hero-line{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.95;font-size:clamp(36px,4.8vw,76px);color:var(--ink);max-width:none;margin:0}
+.hero .hero-line .o{color:var(--orange)}
+.hero .hero-line + p{margin-top:18px}
+

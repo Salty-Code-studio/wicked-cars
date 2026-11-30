@@ -275,9 +275,12 @@ home = f'''
   <div class="hero-bg" role="img" aria-label="Driftende BMW's van Wickedcars op het circuit">
     <video id="heroVideo" muted loop playsinline preload="metadata" poster="assets/video/poster.jpg" aria-hidden="true" data-portrait="assets/video/hero-1080x1350.mp4" data-webm="assets/video/hero-1920x1080.webm" data-mp4="assets/video/hero-1920x1080.mp4"></video>
   </div>
+  <div class="sunstrip"><div class="wrap">
+    <h1 class="mark"><span class="sr">Wickedcars, BMW-specialist en drifttraining in Hilversum</span><svg viewBox="0 0 1000 150" aria-hidden="true" focusable="false"><text x="0" y="146" textLength="1000" lengthAdjust="spacingAndGlyphs">WICKEDCARS</text></svg></h1>
+  </div></div>
   <div class="wrap">
     <div class="hero-in">
-      <h1><span>We fixen je</span><span class="o">wicked car.</span></h1>
+      <p class="hero-line"><span>We fixen je</span> <span class="o">wicked car.</span></p>
       <p>BMW-specialist in Hilversum. Onderhoud, motorswaps en reparatie. Andere merken zijn ook welkom.</p>
       <div class="ctas">
         <a class="btn btn-o" href="onderhoud-reparatie/#afspraak">Afspraak maken</a>
