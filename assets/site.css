@@ -37,8 +37,7 @@ h1{font-size:clamp(52px,7vw,112px)}
 .nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.solid{background:rgba(14,14,15,.94);border-color:var(--line)}
 .nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.nav .logo img{height:36px;width:auto}
-@media (max-width:620px){.nav .logo img{height:28px}}
+.nav .logo img{height:22px;width:auto}
 .nav ul{display:flex;gap:26px;list-style:none;font-size:15px;font-weight:500;align-items:center}
 .nav ul a{color:var(--ink-2);transition:color .2s;display:block;padding:6px 0;border-bottom:2px solid transparent}
 .nav ul a:hover{color:var(--ink)}
@@ -186,7 +185,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:none}
 .prices b{font-size:19px}
 .prices span{grid-column:1;color:var(--ink-3);font-size:14.5px}
 .prices em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-family:var(--display);font-weight:900;font-size:34px;color:var(--orange-text);text-align:right;line-height:1}
-.prices em small{font-family:var(--display);font-size:.6em;font-weight:900;color:var(--ink-2);margin-right:.25em}
+.prices em small{display:block;font-family:var(--body);font-size:12px;font-weight:600;color:var(--ink-3)}
 @media (max-width:900px){.rent{grid-template-columns:minmax(0,1fr)}.rent .ph{min-height:300px}}
 
 /* onderdelen */
@@ -382,7 +381,7 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 .contact .actions{display:flex;gap:10px;flex-wrap:wrap}
 
 .teaser-photo{overflow:hidden;background:var(--bg-2);align-self:stretch;min-height:320px}
-.teaser-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.teaser-photo img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);border-top:2px solid var(--orange);padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(60px,8vw,110px)}
 .notes h2{font-size:clamp(34px,3.6vw,54px);margin-bottom:12px}
 .notes p{color:var(--ink-2);max-width:40ch}
@@ -446,14 +445,3 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 .specs b{color:var(--ink-3);font-weight:600;font-size:15px}
 .specs span{font-weight:700;font-size:18px}
 .rent.build .credit{margin-top:18px}
-
-.titles b{font-size:clamp(17px,1.6vw,21px)}
-
-/* M-stripe buttons */
-:root{--m1:#7FC4F0;--m2:#1C5BA3;--m3:#E2231A}
-.btn{position:relative;overflow:hidden}
-.btn::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-2px;height:4px;background:linear-gradient(90deg,var(--m1) 0 33.33%,var(--m2) 33.33% 66.66%,var(--m3) 66.66% 100%);transform:scaleX(.28);transform-origin:left;transition:transform .35s var(--ease)}
-.btn:hover::after,.btn:focus-visible::after{transform:scaleX(1)}
-.btn-o::after{transform:scaleX(1)}
-.nav .btn::after{transform:scaleX(1)}
-@media (prefers-reduced-motion:reduce){.btn::after{transition:none}}
